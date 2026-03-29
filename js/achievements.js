@@ -1,0 +1,1 @@
+function checkAchievements(){const g=Number(convertGrade(player.stats.gradePoint));if(g>=4.0)unlockAchievement("성적 장인");if(player.stats.love>=70)unlockAchievement("캠퍼스 커플");if(player.stats.otaku>=70)unlockAchievement("깊어진 덕심");if(player.stats.career>=50)unlockAchievement("스펙의 맛");if(player.stats.money>=80)unlockAchievement("통장에 봄이 옴")}

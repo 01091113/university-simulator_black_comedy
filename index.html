@@ -10,12 +10,12 @@
   <div id="app">
     <section id="start-screen" class="screen active">
       <div class="start-card">
-        <div class="start-header">
+        <div class="header-row">
           <div>
             <h1>🎓 대학 시뮬레이터</h1>
-            <p class="subtitle">현실 대학생 블랙코미디 + 인생 시뮬 + 텍스트 어드벤처</p>
+            <p class="subtitle">현실 대학생 블랙코미디 + 텍스트 어드벤처 + 스탯 시뮬</p>
           </div>
-          <button id="open-gallery-btn" class="secondary-btn">엔딩 갤러리</button>
+          <button class="secondary-btn" id="open-gallery-btn">엔딩 갤러리</button>
         </div>
 
         <div class="form-grid">
@@ -44,8 +44,18 @@
           </label>
 
           <label class="field">
-            <span>테마</span>
-            <select id="player-theme"></select>
+            <span>테마 색상</span>
+            <select id="player-theme">
+              <option value="pastel-sky">파스텔 스카이</option>
+              <option value="pastel-mint">파스텔 민트</option>
+              <option value="pastel-lavender">파스텔 라벤더</option>
+              <option value="pastel-peach">파스텔 피치</option>
+              <option value="pastel-lemon">파스텔 레몬</option>
+              <option value="mono-gray">모노 회색</option>
+              <option value="mono-navy">모노 곤색</option>
+              <option value="cotton-candy">솜사탕</option>
+              <option value="banana-choco">바나나</option>
+            </select>
           </label>
 
           <label class="field">
@@ -58,99 +68,104 @@
           </label>
         </div>
 
-        <div id="major-info-box" class="major-info-box"></div>
-
-        <div class="theme-strip" id="theme-strip"></div>
+        <div class="major-box" id="major-info-box">선택한 학과의 특징과 보정치가 여기에 표시됩니다.</div>
 
         <div class="start-actions">
-          <button id="load-slot-btn" class="secondary-btn">선택 슬롯 불러오기</button>
-          <button id="start-game-btn" class="primary-btn">게임 시작</button>
+          <button class="secondary-btn" id="load-slot-btn">선택 슬롯 불러오기</button>
+          <button class="primary-btn" id="start-game-btn">게임 시작</button>
         </div>
       </div>
     </section>
 
     <section id="game-screen" class="screen">
-      <header class="top-bar">
-        <div class="brand-block">
+      <header class="top-bar panel">
+        <div>
           <h1>🎓 대학 시뮬레이터</h1>
-          <p id="profile-line" class="subtitle"></p>
+          <p class="subtitle">무엇을 택해도 그게 다 좋은 거였으면 하는 대학 생활</p>
+          <div id="profile-line" class="profile-line"></div>
         </div>
-        <div class="top-meta">
-          <span class="meta-pill" id="grade-pill"></span>
-          <span class="meta-pill" id="turn-pill"></span>
-          <span class="meta-pill" id="month-pill"></span>
-          <span class="meta-pill" id="slot-pill"></span>
-          <span class="meta-pill" id="event-rate-pill">랜덤 이벤트 30%</span>
+        <div class="meta-group">
+          <span class="meta-pill" id="grade-pill">1학년</span>
+          <span class="meta-pill" id="turn-pill">1 / 28턴</span>
+          <span class="meta-pill" id="month-pill">개강</span>
+          <span class="meta-pill" id="slot-pill">슬롯 1</span>
+          <button class="secondary-btn small" id="save-now-btn">저장</button>
         </div>
       </header>
 
-      <main class="game-layout">
+      <main class="layout">
         <aside class="panel status-panel">
-          <div class="panel-title-row">
-            <h2 id="status-title">상태</h2>
-            <div class="mini-actions">
-              <button id="save-now-btn" class="icon-btn" title="저장">💾</button>
-              <button id="show-gallery-btn" class="icon-btn" title="엔딩 갤러리">🏁</button>
-            </div>
-          </div>
+          <h2 id="status-title">플레이어의 상태</h2>
+          <div id="status-list"></div>
 
-          <div id="status-list" class="status-list"></div>
-
-          <h3>현재 상태</h3>
-          <div id="state-badges" class="badge-wrap"></div>
+          <h3>상태</h3>
+          <div id="state-badges"></div>
 
           <h3>경고</h3>
           <div id="warning-box"></div>
 
           <h3>업적</h3>
-          <div id="achievement-box" class="badge-wrap"></div>
+          <div id="achievement-box"></div>
         </aside>
 
         <section class="panel event-panel">
-          <div class="panel-title-row">
-            <h2 id="event-title">대학 생활 시작</h2>
-            <button id="back-start-btn" class="secondary-btn small-btn">처음 화면</button>
+          <div class="panel-top">
+            <h2 id="event-title">새내기의 시작</h2>
+            <button class="secondary-btn small" id="back-start-btn">처음 화면</button>
           </div>
-          <p id="event-description" class="event-description"></p>
-          <div id="choice-buttons" class="choice-buttons"></div>
+          <p id="event-description">대학생활이 시작되었다.</p>
+          <div id="choice-buttons"></div>
         </section>
 
         <section class="panel log-panel">
           <h2>로그</h2>
           <div id="log-warning-pin"></div>
-          <div id="story-log" class="story-log"></div>
+          <div id="story-log"></div>
         </section>
       </main>
     </section>
 
     <section id="gallery-screen" class="screen">
-      <div class="gallery-card">
-        <div class="panel-title-row">
+      <div class="gallery-card panel">
+        <div class="panel-top">
           <h1>🏁 엔딩 갤러리</h1>
-          <button id="close-gallery-btn" class="secondary-btn">닫기</button>
+          <button class="secondary-btn" id="close-gallery-btn">닫기</button>
         </div>
-        <div id="gallery-list" class="gallery-grid"></div>
+        <div id="gallery-list" class="gallery-list"></div>
       </div>
     </section>
-  </div>
 
-  <div id="modal-backdrop" class="modal-backdrop hidden">
-    <div class="modal-card" id="modal-card">
-      <div class="modal-top">
+    <div id="event-modal" class="modal hidden">
+      <div class="modal-card">
         <h2 id="modal-title">이벤트</h2>
-        <button id="modal-close-btn" class="icon-btn">✕</button>
+        <p id="modal-text"></p>
+        <div id="modal-choices"></div>
       </div>
-      <p id="modal-description" class="event-description"></p>
-      <div id="modal-choices" class="choice-buttons"></div>
+    </div>
+
+    <div id="report-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>📋 학년 종료 리포트</h2>
+        <div id="report-content"></div>
+        <button class="primary-btn" id="close-report-btn">다음으로</button>
+      </div>
     </div>
   </div>
 
-  <div id="flash-banner" class="flash-banner hidden"></div>
-
-  <script src="js/data.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/save.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/random.js"></script>
+  <script src="js/majors.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/events_love.js"></script>
+  <script src="js/events_otaku.js"></script>
+  <script src="js/events_military.js"></script>
   <script src="js/endings.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/gallery.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/main.js"></script>

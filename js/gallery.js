@@ -1,0 +1,1 @@
+function renderGallery(){const unlocked=getUnlockedEndings();document.getElementById("gallery-list").innerHTML=Object.entries(ENDINGS).map(([key,ending])=>`<div class="gallery-item ${unlocked.includes(key)?'':'locked'}"><strong>${unlocked.includes(key)?ending.title:'??? 잠김'}</strong><br />${unlocked.includes(key)?ending.variants[0]:'아직 해금하지 못한 엔딩이다.'}</div>`).join('')}

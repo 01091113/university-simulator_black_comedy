@@ -1,0 +1,1 @@
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min} function chance(p){return Math.random()<p} function randomRange(label){if(label==="RANDOM_SMALL")return rand(-10,10);if(label==="RANDOM_MEDIUM")return rand(-30,30);if(label==="RANDOM_LARGE")return rand(-80,80);return label}
